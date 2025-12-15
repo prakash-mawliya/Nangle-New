@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Digital Nangle — Info Hub{% endblock %}
+{% block content %}
+<section class="filter-bar" aria-label="Business filters">
+  <input type="search" placeholder="Search businesses" id="infoSearch" />
+  <div class="chips" id="categoryChips" role="toolbar" aria-label="Categories"></div>
+</section>
+<section class="card-grid" id="businessGrid" aria-live="polite"></section>
+<section id="report" class="report" aria-label="Report an issue">
+  <h2>Report civic issue</h2>
+  <form id="business-form" enctype="multipart/form-data" data-sync="businesses">
+    <label>Name<input name="name" required /></label>
+    <label>Owner<input name="owner" required /></label>
+    <label>Contact<input name="contact" required /></label>
+    <label>Category<input name="category" required /></label>
+    <label>Image<input type="file" name="image" accept="image/*" /></label>
+    <button type="submit" class="btn primary">Submit</button>
+    <p class="offline-note" aria-live="polite"></p>
+  </form>
+</section>
+{% endblock %}

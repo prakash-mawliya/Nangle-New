@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Digital Nangle — About{% endblock %}
+{% block content %}
+<section class="stats" aria-label="Village stats">
+  <article>
+    <strong data-count="12000">0</strong>
+    <span>Residents</span>
+  </article>
+  <article>
+    <strong data-count="87">0</strong>
+    <span>Businesses</span>
+  </article>
+  <article>
+    <strong data-count="26">0</strong>
+    <span>Festivals</span>
+  </article>
+</section>
+<section class="map" aria-label="Village map">
+  <div id="mapPlaceholder">Map placeholder (embed Mapbox/Leaflet)</div>
+</section>
+<section class="culture" aria-label="Culture showcase">
+  <div class="carousel" id="cultureCarousel"></div>
+</section>
+{% endblock %}

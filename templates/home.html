@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Digital Nangle — Home{% endblock %}
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__particles" aria-hidden="true"></div>
+  <div class="hero__content">
+    <p class="eyebrow">Realtime village OS</p>
+    <h1 id="hero-title">Fast, inclusive, and future-ready portal for Nangle.</h1>
+    <p>News, businesses, and memories — live updates with offline-ready UX.</p>
+    <div class="hero__actions">
+      <a class="btn primary" href="/news">Explore News</a>
+      <a class="btn ghost" href="#news-form">Add Your Voice</a>
+    </div>
+  </div>
+</section>
+
+<section class="ticker" aria-live="polite" aria-label="Live news ticker">
+  <div class="ticker__controls">
+    <button id="tickerPause" aria-pressed="false">Pause</button>
+  </div>
+  <div class="ticker__track" id="newsTicker" role="marquee" aria-atomic="false"></div>
+</section>
+
+<section class="highlights" aria-label="Realtime highlights">
+  <header>
+    <h2>Realtime Highlights</h2>
+    <p>Top updates auto-pinned via AI summarizer + admin picks.</p>
+  </header>
+  <div class="highlight-grid" id="highlightStream"></div>
+</section>
+
+<section class="quick-actions" aria-label="Quick submissions">
+  <article>
+    <h3>Submit News</h3>
+    <form id="news-form" enctype="multipart/form-data" data-sync="news">
+      <label>Author<input name="author" required /></label>
+      <label>Title<input name="title" required /></label>
+      <label>Content<textarea name="content" rows="3" required></textarea></label>
+      <label>Image<input type="file" name="image" accept="image/*" /></label>
+      <button type="submit" class="btn primary">Publish</button>
+      <p class="offline-note" aria-live="polite"></p>
+    </form>
+  </article>
+  <article>
+    <h3>Share Photo</h3>
+    <form id="gallery-form" enctype="multipart/form-data" data-sync="gallery">
+      <label>Uploader<input name="uploader" required /></label>
+      <label>Caption<textarea name="caption" rows="2"></textarea></label>
+      <label>Image<input type="file" name="image" accept="image/*" required /></label>
+      <button type="submit" class="btn primary">Upload</button>
+      <p class="offline-note" aria-live="polite"></p>
+    </form>
+  </article>
+</section>
+{% endblock %}

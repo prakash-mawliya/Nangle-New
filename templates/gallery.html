@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Digital Nangle — Gallery{% endblock %}
+{% block content %}
+<section class="gallery-grid" id="galleryGrid" aria-live="polite"></section>
+<dialog id="lightbox" aria-label="Photo preview">
+  <button id="closeLightbox" aria-label="Close">×</button>
+  <img src="" alt="" />
+  <p class="caption"></p>
+</dialog>
+{% endblock %}

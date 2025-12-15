@@ -1,0 +1,11 @@
+Flask==3.0.2
+Werkzeug==3.0.2
+Flask-SocketIO==5.3.6
+python-socketio==5.11.2
+simple-websocket==0.10.1
+Flask-Cors==4.0.0
+pymongo==4.7.2
+dnspython==2.7.0
+eventlet==0.35.2
+python-dotenv==1.0.1
+sentry-sdk==1.40.6

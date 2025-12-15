@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="description" content="Digital Nangle — futuristic community portal for realtime village updates." />
+    <title>{% block title %}Digital Nangle{% endblock %}</title>
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}" />
+    <link rel="icon" href="{{ url_for('static', filename='media/favicon.svg') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+    <script defer src="https://cdn.socket.io/4.7.5/socket.io.min.js" integrity="sha384-hpFyZt0dBnTF7imLwY6gU6qhhqj/a5jOrlLBYwGyrJlEe16kxO8gkGL2N0DZ8/rs" crossorigin="anonymous"></script>
+    <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </head>
+  <body class="page-{{ page|default('home') }}">
+    {% include 'partials/nav.html' %}
+    <main id="content" tabindex="-1">
+      {% block content %}{% endblock %}
+    </main>
+    {% include 'partials/footer.html' %}
+    <div class="fab" role="region" aria-label="Quick actions">
+      <button class="fab__btn" aria-haspopup="menu" aria-expanded="false">＋</button>
+      <div class="fab__menu" role="menu">
+        <a href="#news-form" role="menuitem">Add News</a>
+        <a href="#gallery-form" role="menuitem">Add Photo</a>
+        <a href="/info#report" role="menuitem">Report Issue</a>
+      </div>
+    </div>
+    <div class="contrast-toggle" role="switch" aria-checked="false" tabindex="0">
+      <span>High contrast</span>
+      <div class="toggle"></div>
+    </div>
+  </body>
+</html>
